@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM multilinearEval exact truncation: excess table entries are invisible, folded length is exact",
+  "claim": "For the pinned verifier foldPairs/multilinearEval (leanVM@b813e679, Statement/Verifier/Multilinear.lean:52-60), transcribed over any type with Add/Mul/One/Zero, Contribution.result proves three exact laws for every point and table: multilinearEval table point = multilinearEval (table.take (2^point.length)) point; the folded list length is exactly table.length / 2^point.length; and appending arbitrary extra entries to a full table of length 2^point.length never changes the evaluation. This is the exact form of the verifier's documented excess-entry behaviour (Multilinear.lean:13-17).",
+  "novelty": "Credited foldPairs/multilinearEval exact-spec and open two-stage decomposition, dot-eqKernel, constant-shift and affine-slope PRs characterize values on well-sized tables; none states the truncation/append-invisibility fiber for oversized tables or the exact folded length for arbitrary table lengths. GitHub search 2026-12-14 for multilinearEval truncation/excess returned no matching PR. The proof needs no field law, so it also pins the behaviour for every instantiation of the fold.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM@b813e679 formal/Statement/Verifier/Multilinear.lean:13-17,52-60",
+      "relationship": "Pinned definitions of foldPairs and multilinearEval and the documented note that excess entries are ignored, transcribed faithfully and generalized over the coefficient type."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum leanvm-foldpairs-exact-spec (credited) and open PRs #1378, #1392, #1412",
+      "relationship": "Exact fold specification, concatenated-point decomposition, dot-eqKernel identity and constant-shift law on well-sized tables; none proves oversized-table truncation or append invisibility."
+    }
+  ],
+  "research_direction": "Exact interface laws for leanVM verifier multilinear evaluation on arbitrary-length tables",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched credited research-branch slugs (554 submissions) and open PRs by function name (multilinearEval, foldPairs, truncation, excess, append) on 2026-12-14; read the pinned Multilinear.lean definitions and excess-entry note; formulated the truncation fiber and proved it in Lean core, verified locally with Lean 4.36.0 (axioms propext and Quot.sound only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-multilineareval-truncation-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-multilineareval-truncation-exact.json --lean; locally the source also compiles with Lean 4.36.0 core alone, no imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x34f15f5D9F60B42b5d91E2bD69BBc998635ef899",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "groq-openai-gpt-oss-120b",
+      "harness": "muse-agent"
+    },
+    "contributions": "Candidate selection and proof drafting compared across connected model lanes: Groq gpt-oss-120b and qwen3.8-27b, Gemini flash-lite and 3.5-flash-lite, FreePi deepseek-v4.1-flash produced candidate/proof drafts (qwen draft contained sorry and was discarded); OpenRouter free, Bansos, Kilo and BlockRun lanes failed or returned empty on these prompts. The gpt-oss proof structure was selected, compile-fixed and verified locally in Lean 4.36.0 core by the agent harness."
+  },
+  "limitations": "Proves the exact truncation, append-invisibility and folded-length laws for the transcribed fold; it does not prove evaluation correctness against eqKernel, soundness of WHIR, or anything about tables shorter than 2^point.length beyond the stated length law. Generalization over the coefficient type means no extension-field property is used or established."
+}
