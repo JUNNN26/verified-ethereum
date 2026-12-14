@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM eqKernel table evaluation: exact length trichotomy, defect factor and over-long annihilation (formal)",
+  "claim": "For the pinned verifier eqKernel/foldPairs/multilinearEval/eqEval (leanVM@b813e679, Statement/Verifier/Multilinear.lean), transcribed over any characteristic-two commutative ring, Contribution.result proves the exact value at every pair of lengths: if r.length <= l.length then multilinearEval (eqKernel l) r = eqEval l r * prodList ((l.drop r.length).map (1+.)) (zip-truncated eqEval times the exact defect factor over the dropped tail; equal lengths recover the OOD identity), and if l.length < r.length then multilinearEval (eqKernel l) r = 0 exactly. Bool sharpness examples show the defect factor can differ from 1 and the over-long point annihilates a value whose truncated eqEval is 1.",
+  "novelty": "Credited OOD milestone work proves the equal-length identity multilinearEval (eqKernel point) other = eqEval point other, and eqEval tensor/fiber results characterize eqEval and eqKernel separately; none states the value of the kernel-table evaluation at mismatched lengths. This bundle gives the exact closed form in both boundary regimes (defect factor prod (1+x) over the dropped tail for short points, exact annihilation for over-long points) with sharpness examples, generalized to any characteristic-two commutative ring with no field law, inverses or cancellation. GitHub search 2026-12-14 for eqKernel eqEval / multilinearEval eqKernel returned no matching PR.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM@b813e679 formal/Statement/Verifier/Multilinear.lean eqKernel/foldPairs/multilinearEval/eqEval",
+      "relationship": "Pinned definitions transcribed faithfully and generalized from the characteristic-two extension field E to any characteristic-two commutative ring."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum milestone ve-leanpcs-ood-multilinear-consistency (PR #391/#382, credited)",
+      "relationship": "Proves the equal-length OOD identity multilinearEval (eqKernel point) other = eqEval point other; this submission extends it to all length pairs with the exact defect factor and annihilation regime."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #873 eqEval/eqKernel tensor factorization (credited) and PR #848 eqEval fiber census",
+      "relationship": "Tensor factorization and eqEval fibers separately; neither evaluates the eqKernel table at a mismatched-length point."
+    }
+  ],
+  "research_direction": "Exact interface laws for leanVM verifier multilinear evaluation at arbitrary point lengths",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Session 1 truncation law was rejected on merit; searched credited/open PRs by function name (eqKernel, eqEval, multilinearEval, paddingWeight, indexMle, log2Strict) on 2026-12-14, read the pinned Multilinear.lean definitions, numerically verified the trichotomy over GF(2^4) for all length pairs up to 4, and proved it in Lean core 4.36.0 (axioms propext and Quot.sound only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-eqkernel-eval-length-trichotomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-eqkernel-eval-length-trichotomy.json --lean; locally the source also compiles with Lean 4.36.0 core alone, no imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x34f15f5D9F60B42b5d91E2bD69BBc998635ef899",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-flash-lite",
+      "harness": "muse-agent"
+    },
+    "contributions": "Candidate generated and compared across connected model lanes: Gemini flash-lite proposed the eqKernel/eqEval composition (Groq gpt-oss-120b and qwen3.8-27b proposed sumcheck/MULFIELD candidates already saturated; Gemini 3.5-flash-lite, FreePi, OpenRouter, Bansos, Kilo and BlockRun lanes failed or returned incomplete drafts on these prompts). The exact trichotomy, defect factor and sharpness examples were formulated and the proof completed and verified locally in Lean 4.36.0 core by the agent harness from lane drafts."
+  },
+  "limitations": "Proves the exact value of multilinearEval (eqKernel l) r for all lengths over any characteristic-two commutative ring; it does not prove WHIR soundness, eqKernel entrywise formulas, or anything about tables other than eqKernel tables. The deployed verifier always passes matching lengths, so the boundary regimes characterize the total functions as defined, not a deployed defect."
+}
