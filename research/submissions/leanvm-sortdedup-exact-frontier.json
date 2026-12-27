@@ -1,0 +1,45 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM sortDedup exact frontier: strictly sorted output, input membership, every key represented, distinct keys (formal)",
+  "claim": "Over pinned leanVM@ce9d18fe2679 Spec.Aggregate, for every type, key function into List UInt8, and list l, with no hypotheses: (1) StrictlySorted key (sortDedup key l) = true, the exact adjacent check AggregateClaims.Sorted applies to both published claim lists; (2) every element of sortDedup key l occurs in l; (3) every element of l has a representative in sortDedup key l with the same key; (4) the keys of sortDedup key l are pairwise distinct (Nodup). Together: sortDedup, the step assemble and published use to build claim lists, returns exactly one representative per distinct input key, in strictly increasing key order, and nothing else. The root statement is over the upstream declarations LeanVM.Aggregate.sortDedup and LeanVM.Aggregate.StrictlySorted only, with no candidate-defined symbols, match, or if-let.",
+  "novelty": "Research branch (head 644df3d0 rechecked, 2026-12-27) content grep: sortDedup appears in 16 artifacts / 13 submissions, all about assembly selection, coverage planning, wire codec, or budgets; none states StrictlySorted of sortDedup, key representation, or distinct output keys (checked each related submission claim). Credited leanvm-strictlysorted-exact-frontier characterizes the StrictlySorted check itself, not sortDedup. This bundle is the missing bridge: assemble/published output provably passes the Sorted gate with exact key accounting. Prior sessions by this wallet (paddingWeight PRs #3295/#5404/#5603, closed at stage 1; the paddingWeight suffix law itself is already credited to others as leanvm-paddingweight-spec) concern a different function.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM@ce9d18fe2679 formal/Spec/Aggregate.lean sortDedup (L255), StrictlySorted (L129), published/assemble call sites",
+      "relationship": "Pinned upstream definitions proved about directly; docstring: 'The list sorted by key, the first of equal keys kept: stable.'"
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum credited leanvm-strictlysorted-exact-frontier",
+      "relationship": "Characterizes StrictlySorted as pairwise increase / append split / distinct keys; does not mention sortDedup output. This result feeds sortDedup into that check."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5603 (this wallet, closed)",
+      "relationship": "paddingWeight transcription failed the target rule (root statement used no upstream declaration) and the theorem is already credited to others; this is a new statement over upstream Spec.Aggregate declarations."
+    }
+  ],
+  "research_direction": "Exact interface laws for leanVM aggregate claim-list construction and the Sorted gate",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned Spec/Aggregate.lean, grepped research branch artifacts/submissions for sortDedup and StrictlySorted (2026-12-27), and proved the adjacent-dedup invariant: on a mergeSort-ordered list, dedup keeps a strictly increasing key sequence, stays inside the input, and represents every input key. Revision after PR #5753 proof-invalid: generic Mathlib order lemmas (lt_of_le_of_ne/le_trans/le_total/lt_irrefl/lt_of_lt_of_le) need PartialOrder/LinearOrder (List UInt8), which does not exist; replaced with core List.le_trans/List.le_total/List.lt_irrefl and Std.lt_of_le_of_ne/Std.lt_of_lt_of_le. Full source then compiles under core Lean 4.36.0 with the identical pinned StrictlySorted/sortDedup definitions inlined as a stub, axioms propext/Classical.choice/Quot.sound, no sorry; bundle imports Spec.Aggregate + Mathlib.Tactic. Revision after PR #5939 stage-1 failure (Candidate changed trusted declaration LeanVM.Aggregate.StrictlySorted.match_1.eq_2): strictlySorted_of_pairwise_lt no longer unfolds StrictlySorted via rfl/show; it rewrites with the official equation lemmas StrictlySorted.eq_1/eq_2 (same pattern as sortDedup.dedup.eq_1/eq_2), so no trusted match declaration is touched. Full source recompiled core Lean 4.36.0 with identical pinned stub, axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-sortdedup-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-sortdedup-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x34f15f5D9F60B42b5d91E2bD69BBc998635ef899",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra+gemini-3.5-flash-lite",
+      "harness": "muse-agent",
+      "reviewer_model": "gemini-3.5-flash-lite"
+    },
+    "contributions": "Candidate search 2026-12-27: Bansos claude-opus-5.5 and gpt-6.3-astra failed (503/524/IncompleteRead) for the original candidate, so it came from the agent harness. Fix revision 2026-12-27: Bansos gpt-6.3-astra reviewed the List UInt8 order-lemma replacements and agreed Std.lt_of_le_of_ne/Std.lt_of_lt_of_le + List.le_trans/List.le_total/List.lt_irrefl; Gemini 3.5 Flash Lite gave analysis (its List.lt_of_* names do not exist and were not used); Claude lanes failed (Bansos claude-opus-5.5 403 then 503 after retry, Apinex free/claude-opus-4.6 error). Replacements verified by core Lean 4.36.0 exact?/compile before resubmission as a new PR (PR #5753 not resubmitted). Fix revision 2026-12-28 after PR #5939 trusted-declaration failure: eq-lemma rewrite, verified by core Lean 4.36.0 stub compile; PR #5939/#5753 not resubmitted."
+  },
+  "limitations": "Proves the sortDedup interface law for arbitrary key functions; it does not prove assemble/published end-to-end, signature validity, or any deployed defect. Stability (first of equal keys kept) is not separately stated; representation plus distinct keys is the exact key-level accounting."
+}
