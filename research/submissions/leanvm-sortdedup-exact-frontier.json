@@ -1,0 +1,45 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM sortDedup exact frontier: strictly sorted output, input membership, every key represented, distinct keys (formal)",
+  "claim": "Over pinned leanVM@ce9d18fe2679 Spec.Aggregate, for every type, key function into List UInt8, and list l, with no hypotheses: (1) StrictlySorted key (sortDedup key l) = true, the exact adjacent check AggregateClaims.Sorted applies to both published claim lists; (2) every element of sortDedup key l occurs in l; (3) every element of l has a representative in sortDedup key l with the same key; (4) the keys of sortDedup key l are pairwise distinct (Nodup). Together: sortDedup, the step assemble and published use to build claim lists, returns exactly one representative per distinct input key, in strictly increasing key order, and nothing else. The root statement is over the upstream declarations LeanVM.Aggregate.sortDedup and LeanVM.Aggregate.StrictlySorted only, with no candidate-defined symbols, match, or if-let.",
+  "novelty": "Research branch (head 644df3d0 rechecked, 2026-12-27) content grep: sortDedup appears in 16 artifacts / 13 submissions, all about assembly selection, coverage planning, wire codec, or budgets; none states StrictlySorted of sortDedup, key representation, or distinct output keys (checked each related submission claim). Credited leanvm-strictlysorted-exact-frontier characterizes the StrictlySorted check itself, not sortDedup. This bundle is the missing bridge: assemble/published output provably passes the Sorted gate with exact key accounting. Prior sessions by this wallet (paddingWeight PRs #3295/#5404/#5603, closed at stage 1; the paddingWeight suffix law itself is already credited to others as leanvm-paddingweight-spec) concern a different function.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM@ce9d18fe2679 formal/Spec/Aggregate.lean sortDedup (L255), StrictlySorted (L129), published/assemble call sites",
+      "relationship": "Pinned upstream definitions proved about directly; docstring: 'The list sorted by key, the first of equal keys kept: stable.'"
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum credited leanvm-strictlysorted-exact-frontier",
+      "relationship": "Characterizes StrictlySorted as pairwise increase / append split / distinct keys; does not mention sortDedup output. This result feeds sortDedup into that check."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5603 (this wallet, closed)",
+      "relationship": "paddingWeight transcription failed the target rule (root statement used no upstream declaration) and the theorem is already credited to others; this is a new statement over upstream Spec.Aggregate declarations."
+    }
+  ],
+  "research_direction": "Exact interface laws for leanVM aggregate claim-list construction and the Sorted gate",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned Spec/Aggregate.lean, grepped research branch for sortDedup/StrictlySorted (2026-12-27, rechecked slug absent 2026-12-30), proved adjacent-dedup invariant. Revisions: #5753 order lemmas -> Std/List; #5939/#6066 trusted-declaration StrictlySorted.match_1.eq_2 failure -> 2026-12-30 removed all 13 private helper theorems (only structural difference from credited StrictlySorted frontier and this wallet's Lean-passing session 1, neither uses private), helpers plain Contribution theorems, StrictlySorted steps by rfl as in credited artifact, no StrictlySorted.eq_1/eq_2/unfold. dedup equation lemmas remain (well-founded recursion, no rfl unfold). Core Lean 4.36.0 stub compile OK, axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-sortdedup-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-sortdedup-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x34f15f5D9F60B42b5d91E2bD69BBc998635ef899",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6-luna",
+      "harness": "muse-agent",
+      "reviewer_model": "gpt-6-luna"
+    },
+    "contributions": "Candidate 2026-12-27 harness after Bansos Claude/GPT failures. Fix reviews: Bansos gpt-6.3-astra agreed order-lemma replacements; Gemini analysis unused. 2026-12-30: Apinex free/gpt-6-luna review ran (warned equation lemmas generally); Bansos claude-opus-5.5/gpt-6.3-astra, Gemini 3.5, FreePi DeepSeek, Groq gpt-oss-120b timed out/429/426/IncompleteRead on egress outage, recorded honestly. Fix chosen from credited-artifact comparison: no private helpers, StrictlySorted by rfl, dedup eq lemmas only (WF recursion). PRs #5753/#5939/#6066 not resubmitted."
+  },
+  "limitations": "Proves the sortDedup interface law for arbitrary key functions; it does not prove assemble/published end-to-end, signature validity, or any deployed defect. Stability (first of equal keys kept) is not separately stated; representation plus distinct keys is the exact key-level accounting."
+}
